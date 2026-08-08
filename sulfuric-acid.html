@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sulfuric Acid Production — A Primer</title>
+<meta name="description" content="How sulfuric acid is made by the contact process: sulfur burning, catalytic conversion, double absorption, corrosion control, and what to look for on a plant visit.">
+<meta property="og:title" content="Sulfuric Acid Production — A Primer">
+<meta property="og:description" content="How sulfuric acid is made by the contact process: sulfur burning, catalytic conversion, double absorption, corrosion control, and what to look for on a plant visit.">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-theme="acid">
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress"></div>
+
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a class="brand" href="index.html">Plant Visit Primers<span class="dot">.</span></a>
+    <div class="navlinks">
+      <a href="index.html">Overview</a>
+      <a href="sulfuric-acid.html" aria-current="page">Sulfuric acid</a>
+      <a href="steam-condensate.html">Steam &amp; condensate</a>
+    </div>
+  </div>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <p class="eyebrow">Site visit primer · Part one</p>
+      <h1>Sulfuric<br>Acid
+        <span class="thin">The contact process, feed to stack</span>
+      </h1>
+      <p class="dek">The chemistry fits on one line. Everything else in the plant is there to
+      manage heat and hold off corrosion.</p>
+      <ul class="masthead-meta">
+        <li>14 sections</li>
+        <li>Read before the walk</li>
+        <li>Companion to the steam primer</li>
+      </ul>
+    </div>
+    <div class="curve-wrap">
+      <svg class="curve" viewBox="0 0 320 180" role="img" aria-label="Gas temperature through the plant: a spike to 1100 degrees at the furnace, a sawtooth across the four catalyst beds, and a drop to 80 degrees at the absorbers.">
+        <defs>
+          <linearGradient id="under" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#A8401A" stop-opacity=".32"/>
+            <stop offset="100%" stop-color="#A8401A" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#332E28" stroke-width="1">
+          <line x1="12" y1="155" x2="312" y2="155"/>
+          <line x1="12" y1="18" x2="12" y2="155"/>
+        </g>
+        <g stroke="#2C261F" stroke-width="1" stroke-dasharray="2 4">
+          <line x1="12" y1="121" x2="312" y2="121"/>
+          <line x1="12" y1="86"  x2="312" y2="86"/>
+          <line x1="12" y1="52"  x2="312" y2="52"/>
+        </g>
+        <polygon fill="url(#under)" points="12,137.9 39.3,29.4 66.5,107 93.8,86.5 121,104.8 148.4,96.8 175.6,105.3 202.9,103 230.2,145.9 257.5,107.6 284.7,106.1 312,145.9 312,155 12,155"/>
+        <polyline fill="none" stroke="#DFA61C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"
+          points="12,137.9 39.3,29.4 66.5,107 93.8,86.5 121,104.8 148.4,96.8 175.6,105.3 202.9,103 230.2,145.9 257.5,107.6 284.7,106.1 312,145.9"/>
+        <circle cx="39.3" cy="29.4" r="3.2" fill="#EFEEEC"/>
+        <text x="47" y="27" fill="#CAC5BC" font-family="IBM Plex Mono, monospace" font-size="8">1100 °C furnace</text>
+        <text x="118" y="72" fill="#847E74" font-family="IBM Plex Mono, monospace" font-size="7.5">four catalyst beds</text>
+      </svg>
+      <p class="curve-cap">Gas temperature through the plant</p>
+    </div>
+  </div>
+  <div class="masthead-rule"></div>
+  <p class="masthead-foot">Burn it, convert it, absorb it — the difficulty is all in between</p>
+</header>
+
+<div class="shell">
+
+<details class="toc" id="toc" open>
+  <summary>Contents</summary>
+  <ol>
+    <li><a href="#s1">The most-produced chemical</a></li>
+    <li><a href="#s2">The process at a glance</a></li>
+    <li><a href="#s3">Feedstock and combustion</a></li>
+    <li><a href="#s4">Heat recovery</a></li>
+    <li><a href="#s5">Why the converter has four beds</a></li>
+    <li><a href="#s6">The catalyst</a></li>
+    <li><a href="#s7">Absorption</a></li>
+    <li><a href="#s8">Double absorption</a></li>
+    <li><a href="#s9">Corrosion</a></li>
+    <li><a href="#s10">Numbers to carry</a></li>
+    <li><a href="#s11">Hazards on this site</a></li>
+    <li><a href="#s12">Spotting the equipment</a></li>
+    <li><a href="#s13">Questions worth asking</a></li>
+    <li><a href="#s14">Glossary</a></li>
+  </ol>
+</details>
+
+<main id="main">
+
+<!-- 1 -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-tag">Context</span>
+    <h2><span class="num">01</span><span>The most-produced chemical on Earth</span></h2>
+  </div>
+  <p class="lead">Around 300 million tonnes a year — more by mass than any other manufactured
+  chemical. Consumption tracks industrial activity so closely that economists have historically
+  used it as a proxy indicator.</p>
+
+  <div class="bars" role="img" aria-label="Global end-use split: phosphate fertilizer 60 percent, chemical manufacture 12, metal leaching 10, refining 5, pulp and paper and textiles 5, batteries and water and other 8.">
+    <div class="bar-row"><span class="bar-lab">Phosphate fertilizer</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">60%</span></div>
+    <div class="bar-row"><span class="bar-lab">Chemical manufacture</span><span class="bar-track"><span class="bar-fill" style="width:20%"></span></span><span class="bar-val">12%</span></div>
+    <div class="bar-row"><span class="bar-lab">Metal leaching</span><span class="bar-track"><span class="bar-fill" style="width:16.7%"></span></span><span class="bar-val">10%</span></div>
+    <div class="bar-row"><span class="bar-lab">Refining (alkylation)</span><span class="bar-track"><span class="bar-fill" style="width:8.3%"></span></span><span class="bar-val">5%</span></div>
+    <div class="bar-row"><span class="bar-lab">Pulp, paper, textiles</span><span class="bar-track"><span class="bar-fill" style="width:8.3%"></span></span><span class="bar-val">5%</span></div>
+    <div class="bar-row"><span class="bar-lab">Batteries, water, other</span><span class="bar-track"><span class="bar-fill" style="width:13.3%"></span></span><span class="bar-val">8%</span></div>
+    <p class="figcap">Approximate global end-use split. Shares shift with fertilizer and copper markets.</p>
+  </div>
+
+  <p>Two structural facts about the industry are worth carrying into the visit.</p>
+
+  <p><strong>Most acid is never sold.</strong> It is captive — produced on site at a fertilizer
+  or metallurgical complex and consumed metres away — because shipping a dense, corrosive liquid
+  is expensive relative to its value. Expect the plant you visit to be physically integrated with
+  its customer.</p>
+
+  <p><strong>Most sulfur is not mined.</strong> It is a by-product, stripped out of sour natural
+  gas and crude oil to meet fuel sulfur limits. Supply is therefore set by refining throughput,
+  not by acid demand — which is why sulfur prices sometimes move in ways that have nothing to do
+  with fertilizer.</p>
+
+  <div class="note">
+    <span class="note-label">Historical note</span>
+    <p>Peregrine Phillips patented the contact process in 1831. The reaction sequence you will
+    see on the walk is the one he described; almost everything else about the plant has changed.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-tag">Overview</span>
+    <h2><span class="num">02</span><span>The process at a glance</span></h2>
+  </div>
+  <p>Five stages, laid out roughly in this order on the ground. Note what is <em>not</em> here:
+  no water is added anywhere until the very end, and even then it goes into acid, never the
+  reverse.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 660 250" role="img" aria-label="Five-stage flow: melt and clean, burn, recover heat, convert, absorb.">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="#A8401A"/>
+        </marker>
+      </defs>
+      <g font-family="Archivo, sans-serif">
+        <g>
+          <rect x="6"   y="40" width="112" height="150" rx="3" fill="#1C1B19"/>
+          <rect x="143" y="40" width="112" height="150" rx="3" fill="#1C1B19"/>
+          <rect x="280" y="40" width="112" height="150" rx="3" fill="#1C1B19"/>
+          <rect x="417" y="40" width="112" height="150" rx="3" fill="#1C1B19"/>
+          <rect x="554" y="40" width="100" height="150" rx="3" fill="#A8401A"/>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#DFA61C" letter-spacing="1.4">
+          <text x="22" y="66">01</text><text x="159" y="66">02</text>
+          <text x="296" y="66">03</text><text x="433" y="66">04</text>
+          <text x="570" y="66" fill="#F0C9AF">05</text>
+        </g>
+        <g font-size="15" font-weight="700" fill="#EFEEEC">
+          <text x="22" y="92">Melt</text>
+          <text x="159" y="92">Burn</text>
+          <text x="296" y="92">Recover</text>
+          <text x="433" y="92">Convert</text>
+          <text x="570" y="92" fill="#FFFFFF">Absorb</text>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#ADA79D">
+          <text x="22" y="116">solid sulfur to</text><text x="22" y="130">liquid, filtered</text>
+          <text x="159" y="116">dried air,</text><text x="159" y="130">refractory furnace</text>
+          <text x="296" y="116">waste-heat boiler</text><text x="296" y="130">raises HP steam</text>
+          <text x="433" y="116">four vanadium</text><text x="433" y="130">beds, cooled</text>
+          <text x="570" y="116" fill="#F0C9AF">into 98% acid,</text><text x="570" y="130" fill="#F0C9AF">not water</text>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#DFA61C">
+          <text x="22" y="168">S(s) → S(l)</text>
+          <text x="159" y="168">S + O₂ → SO₂</text>
+          <text x="296" y="168">3.0 GJ/t</text>
+          <text x="433" y="168">SO₂ + ½O₂ ⇌ SO₃</text>
+          <text x="570" y="168" fill="#FFFFFF">SO₃ → H₂SO₄</text>
+        </g>
+        <g stroke="#A8401A" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+          <line x1="120" y1="115" x2="139" y2="115"/>
+          <line x1="257" y1="115" x2="276" y2="115"/>
+          <line x1="394" y1="115" x2="413" y2="115"/>
+          <line x1="531" y1="115" x2="550" y2="115"/>
+        </g>
+      </g>
+    </svg>
+    <p class="figcap">Stages 3 and 4 interleave in practice — there is a heat exchanger between
+    every catalyst bed, so on the ground the converter sits inside a nest of exchangers.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-tag">Stage 01–02 — Feed &amp; combustion</span>
+    <h2><span class="num">03</span><span>Feedstock and combustion</span></h2>
+  </div>
+
+  <h3>Three feedstock routes</h3>
+  <ul>
+    <li><strong>Elemental sulfur</strong> — recovered from sour gas and crude oil by the Claus
+    process. The dominant route, and the cleanest burning gas. A plant on this route controls its
+    own gas strength.</li>
+    <li><strong>Metallurgical off-gas</strong> — SO₂ from roasting copper, zinc, nickel or lead
+    ores. Here the acid plant is really an emissions-control device that happens to make a
+    product. It takes whatever the roaster sends, which varies, and that variability drives most
+    of its control problems.</li>
+    <li><strong>Spent acid regeneration</strong> — contaminated acid from refining is thermally
+    cracked back to SO₂ and rebuilt. Energy-intensive, but it closes the loop.</li>
+  </ul>
+
+  <h3>Combustion</h3>
+  <p>Molten sulfur is atomised into a horizontal refractory-lined furnace. Flame temperature runs
+  <strong>1000–1150&nbsp;°C</strong>.</p>
+  <p class="rx">S + O₂ → SO₂ &nbsp;&nbsp; ΔH ≈ −297 kJ/mol</p>
+  <p>The reaction is strongly exothermic and, unlike the next one, irreversible. Sulfur burns
+  almost quantitatively, so the gas leaving the furnace is essentially SO₂, O₂ and N₂ — no
+  separation step is needed anywhere in the plant.</p>
+  <p>Excess air sets the SO₂ strength, typically <strong>10–12 vol%</strong>. Richer gas means a
+  smaller plant but a hotter, harder-to-control converter.</p>
+
+  <div class="warn">
+    <span class="note-label">Why the air is dried first</span>
+    <p>Combustion air passes through a packed tower irrigated with 93–98% acid before it reaches
+    the furnace. Any moisture that gets through will meet SO₃ downstream and form a sub-micron
+    sulfuric acid aerosol that passes straight through a packed absorber and leaves the stack as
+    a visible blue haze. Prevention at the front of the plant is far cheaper than capture at the
+    back. Ask your host what dew point they hold.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-tag">Stage 03 — Heat recovery</span>
+    <h2><span class="num">04</span><span>The plant is really a power station</span></h2>
+  </div>
+  <p class="lead">Making sulfuric acid releases roughly 5.4&nbsp;GJ per tonne of product. None of it
+  is required by the reaction — all of it is available for export.</p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Heat released per tonne of 100% H₂SO₄.</caption>
+      <thead><tr><th>Stage</th><th class="num">GJ/t</th><th class="num">Share</th></tr></thead>
+      <tbody>
+        <tr><td>Sulfur combustion</td><td class="num">3.0</td><td class="num">56%</td></tr>
+        <tr><td>SO₂ → SO₃ conversion</td><td class="num">1.0</td><td class="num">19%</td></tr>
+        <tr><td>SO₃ absorption</td><td class="num">1.4</td><td class="num">25%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul>
+    <li>A <strong>waste-heat boiler</strong> after the furnace raises steam at 40–60 bar and
+    superheats it. A typical 2,500&nbsp;t/day plant runs 40–60&nbsp;MW on the steam side and exports
+    around <strong>1.2 tonnes of high-pressure steam per tonne of acid</strong>.</li>
+    <li><strong>Gas-to-gas exchangers</strong> between the catalyst beds preheat cold feed while
+    cooling hot product gas, so the converter needs no external utility at all.</li>
+    <li>Modern plants also recover the <strong>absorption heat</strong> as low-pressure steam.
+    That quarter of the energy budget used to go to cooling towers.</li>
+  </ul>
+
+  <div class="note">
+    <span class="note-label">The hard part</span>
+    <p>Absorption heat recovery means boiling water against 99% acid at around 200&nbsp;°C, which is
+    an aggressive corrosion environment. If the plant has one, ask about the alloy and the
+    leak-detection scheme — an acid-to-water leak in that service is a serious event.</p>
+  </div>
+
+  <p>Steam and power sales can be a material share of plant margin, so boiler availability drives
+  the run schedule. If you have read the steam primer, everything in it applies here: this waste
+  heat boiler needs the same feedwater quality, blowdown control and deaerator that a fired boiler
+  does. The two site visits are two halves of one system — see the
+  <a href="steam-condensate.html">steam and condensate primer</a> for the other half.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-tag">Stage 04 — Conversion</span>
+    <h2><span class="num">05</span><span>Why the converter has four beds</span></h2>
+  </div>
+  <p class="lead">This is the single most useful thing to have in your head on the walk.</p>
+
+  <p class="rx">SO₂ + ½O₂ ⇌ SO₃ &nbsp;&nbsp; ΔH ≈ −99 kJ/mol</p>
+
+  <p>The reaction is exothermic and reversible, so cold gas converts further at equilibrium — but
+  converts far too slowly. The catalyst is inactive below about 400&nbsp;°C and degrades above about
+  630&nbsp;°C. That narrow window is the whole design constraint.</p>
+
+  <p>Each bed runs <strong>adiabatically</strong>: as conversion rises, the heat of reaction
+  raises the gas temperature, and the operating line climbs to the right until it runs into the
+  equilibrium curve and stalls. Cool the gas between beds and the climb restarts. Step through it:</p>
+
+  <div class="instrument" id="inst">
+    <div class="inst-head">
+      <span class="inst-title">Converter · step through the beds</span>
+      <span class="inst-hint">adiabatic operating path</span>
+    </div>
+    <div class="keys" id="keys-converter" role="group" aria-label="Converter stage selector"></div>
+    <div class="plot">
+      <svg id="plot" viewBox="0 0 620 350" role="img" aria-label="Conversion versus gas temperature, showing the equilibrium limit and the staged adiabatic operating path through four catalyst beds.">
+        <g id="g-grid"></g>
+        <g id="g-eq"></g>
+        <g id="g-path"></g>
+        <g id="g-marks"></g>
+      </svg>
+    </div>
+    <div class="readout">
+      <div class="cell warm"><span class="lbl">Inlet temp</span>
+        <span class="val" id="v-in">420</span><span class="unit">°C</span></div>
+      <div class="cell hot"><span class="lbl">Outlet temp</span>
+        <span class="val" id="v-out">600</span><span class="unit">°C</span></div>
+      <div class="cell"><span class="lbl">Converted</span>
+        <span class="val" id="v-x">69</span><span class="unit">%</span></div>
+      <div class="cell"><span class="lbl">Still to go</span>
+        <span class="val" id="v-rem">31</span><span class="unit">%</span></div>
+    </div>
+    <p class="verdict" id="verdict-converter"></p>
+  </div>
+
+  <div class="key">
+    <span class="note-label">The general lesson</span>
+    <p>This staging pattern is not a sulfuric acid quirk. Ammonia synthesis and water-gas shift
+    reactors are built the same way, and for exactly the same reason: an exothermic reversible
+    reaction fights itself as it proceeds. The vertical rise gets smaller with each bed, which is
+    why a fifth bed is rarely worth its capital cost.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-tag">Stage 04 — Conversion</span>
+    <h2><span class="num">06</span><span>The catalyst is a liquid pretending to be a solid</span></h2>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <tbody>
+        <tr>
+          <td style="width:11rem"><strong>Composition</strong></td>
+          <td>Vanadium pentoxide with potassium or caesium sulfate promoters, on a porous silica
+          carrier — extruded as ribbed rings or daisy shapes to cut pressure drop.</td>
+        </tr>
+        <tr>
+          <td><strong>Working state</strong></td>
+          <td>At operating temperature the active phase is a <strong>molten alkali-vanadium
+          sulfate film</strong> wetting the support. The reaction happens in that liquid, not on
+          a solid surface.</td>
+        </tr>
+        <tr>
+          <td><strong>Caesium promotion</strong></td>
+          <td>Caesium-doped catalyst stays molten and active down to 370–380&nbsp;°C instead of
+          400–410&nbsp;°C. Loaded in bed 1 to handle cold start-up and in bed 4 to squeeze out final
+          conversion.</td>
+        </tr>
+        <tr>
+          <td><strong>Degradation</strong></td>
+          <td>Loses activity to dust fouling and slow conversion of V(V) to inactive V(IV)
+          compounds. Beds are screened during turnarounds and topped up; full change-out every
+          several years.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The molten-salt mechanism explains the sharp <strong>ignition temperature</strong>. Below it
+  the film freezes and activity falls off a cliff — which is why start-up requires preheating the
+  entire converter with a gas- or oil-fired heater before sulfur is admitted. Ask how long a cold
+  start takes; the answer is usually a day or more, and it is a large part of why plants work so
+  hard to avoid tripping.</p>
+
+  <div class="note">
+    <span class="note-label">What it looks like</span>
+    <p>The converter is a tall vessel, historically cast iron or brick-lined steel, now typically
+    stainless. Students often expect something exotic and are surprised it looks like a plain
+    silo.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-tag">Stage 05 — Absorption</span>
+    <h2><span class="num">07</span><span>Never absorb SO₃ into water</span></h2>
+  </div>
+  <p class="lead">This is the counter-intuitive step, and the one most worth teaching. You would
+  reasonably assume you make an acid by adding the anhydride to water. Here that is precisely the
+  failure mode.</p>
+
+  <p class="rx">SO₃ + H₂O → H₂SO₄ &nbsp;&nbsp; ΔH ≈ −132 kJ/mol</p>
+
+  <div class="compare">
+    <div class="pane">
+      <h5><span class="badge bad">✕</span> Into water</h5>
+      <ul>
+        <li>Heat of reaction flashes water to steam at the interface.</li>
+        <li>SO₃ and water vapour recombine in the gas phase, condensing as a sub-micron acid mist.</li>
+        <li>The mist is too fine for packing to catch — it passes through and leaves the stack as
+        a persistent blue haze.</li>
+        <li>Yield is lost, and the plume is both a visible and a permitted emission.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h5><span class="badge good">✓</span> Into 98–99% acid</h5>
+      <ul>
+        <li>Circulating acid at ~98.5% has a very low water vapour pressure, so almost no water
+        reaches the gas phase.</li>
+        <li>SO₃ dissolves into the liquid and reacts there; heat leaves with the acid, not the gas.</li>
+        <li>Absorption efficiency exceeds 99.9%. Product water is made up by adding dilution water
+        to the acid loop.</li>
+        <li>Candle-type mist eliminators catch the remaining aerosol before the gas leaves.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>The mechanism is vapour-phase nucleation: you have to keep water out of the gas, and
+  concentrated acid is the tool that does it. Excess SO₃ dissolved in the product gives
+  <strong>oleum</strong> — fuming sulfuric acid — sold where anhydrous SO₃ is needed for
+  sulfonation.</p>
+
+  <p>On the walk, the absorption towers are the large columns near the stack, usually acid-proof
+  brick over steel and packed with ceramic saddles. The acid coolers and pump tanks sit at grade
+  beside them.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-tag">Stage 04–05 — DCDA</span>
+    <h2><span class="num">08</span><span>Double absorption: beating the equilibrium</span></h2>
+  </div>
+  <p>Le Chatelier's principle, applied as a unit operation. Strip the product out mid-train and
+  the remaining SO₂ converts as if it were starting fresh.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 660 130" role="img" aria-label="Beds one to three reach 98 percent, the interpass absorber removes sulfur trioxide, bed four converts the remainder, and the final absorber takes overall conversion above 99.7 percent.">
+      <defs>
+        <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="#57544E"/>
+        </marker>
+      </defs>
+      <g font-family="Archivo, sans-serif">
+        <rect x="4"   y="20" width="140" height="76" rx="3" fill="#DFA61C"/>
+        <rect x="176" y="20" width="140" height="76" rx="3" fill="#A8401A"/>
+        <rect x="348" y="20" width="140" height="76" rx="3" fill="#DFA61C"/>
+        <rect x="520" y="20" width="136" height="76" rx="3" fill="#A8401A"/>
+        <g font-size="15" font-weight="700" text-anchor="middle">
+          <text x="74"  y="53" fill="#1C1B19">Beds 1–3</text>
+          <text x="246" y="53" fill="#FFFFFF">Interpass absorber</text>
+          <text x="418" y="53" fill="#1C1B19">Bed 4</text>
+          <text x="588" y="53" fill="#FFFFFF">Final absorber</text>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="10.5" text-anchor="middle">
+          <text x="74"  y="76" fill="#4A3B12">≈ 98% converted</text>
+          <text x="246" y="76" fill="#F0C9AF">SO₃ removed</text>
+          <text x="418" y="76" fill="#4A3B12">SO₂ converts again</text>
+          <text x="588" y="76" fill="#F0C9AF">&gt; 99.7% overall</text>
+        </g>
+        <g stroke="#57544E" stroke-width="1.6" fill="none" marker-end="url(#ar2)">
+          <line x1="146" y1="58" x2="172" y2="58"/>
+          <line x1="318" y1="58" x2="344" y2="58"/>
+          <line x1="490" y1="58" x2="516" y2="58"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <p>Overall conversion goes above <strong>99.7%</strong>, against about 98% for a
+  single-absorption plant — roughly a tenfold cut in stack SO₂. It is a rare case where the
+  environmental fix also improves yield: you sell the SO₂ you would otherwise have emitted.</p>
+
+  <div class="note">
+    <span class="note-label">The plumbing consequence</span>
+    <p>Gas leaves the interpass absorber at around 80&nbsp;°C and must re-enter bed 4 near 420&nbsp;°C.
+    That reheat is done in gas-to-gas exchangers against hot converter gas, and it is why the
+    exchanger count around the converter is so high.</p>
+  </div>
+
+  <p>Historically single-absorption plants were the norm and their stack SO₂ was simply accepted.
+  Tightening air quality rules made double absorption standard, and it is now effectively
+  mandatory for new plants. Some sites add tail-gas scrubbing on top for the last increment.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-tag">Engineering</span>
+    <h2><span class="num">09</span><span>Corrosion is the real design constraint</span></h2>
+  </div>
+
+  <div class="key">
+    <span class="note-label">The counter-intuitive fact</span>
+    <p>98% sulfuric acid is routinely stored in plain carbon steel tanks. 20% acid would eat them.
+    <strong>Dilution is the danger</strong> — to the equipment and to people.</p>
+  </div>
+
+  <ul>
+    <li><strong>Concentration matters more than you expect.</strong> Concentrated acid above about
+    93% passivates carbon steel by forming a protective iron sulfate film. Dilute acid strips that
+    film and attacks aggressively. A leak that picks up rainwater is a bigger threat to the
+    equipment than the acid itself.</li>
+    <li><strong>Temperature and velocity.</strong> The passive film survives cold, slow-moving
+    acid. Raise the temperature or the flow velocity and it erodes away — so line sizing in acid
+    service is set by a velocity limit, not by pressure drop.</li>
+    <li><strong>Alloys and anodic protection.</strong> Acid coolers are typically stainless with
+    impressed-current anodic protection holding the metal in its passive range. Hot acid piping
+    uses proprietary silicon-bearing alloys; Alloy 20 and higher grades appear in the harder
+    services.</li>
+    <li><strong>Where it bites.</strong> Weld heat-affected zones, dead legs, flange faces, and
+    anywhere hot acid changes direction. Ask to see the plant's thickness-monitoring locations —
+    they map exactly onto these.</li>
+  </ul>
+
+  <p>The laboratory rule — add acid to water, never water to acid — matters at industrial scale
+  for the same reason it matters in a beaker: the heat of dilution is large enough to flash water
+  to steam and eject acid from the vessel.</p>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <div class="sec-head">
+    <span class="sec-tag">Reference</span>
+    <h2><span class="num">10</span><span>Numbers to carry in your head</span></h2>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <caption>Typical of a sulfur-burning, double-absorption plant. Values at the site you visit
+      will differ — ask, and note the differences.</caption>
+      <tbody>
+        <tr><td>Molten sulfur storage</td><td class="num"><strong>135–145 °C</strong></td><td>Steam-traced throughout</td></tr>
+        <tr><td>SO₂ leaving the furnace</td><td class="num"><strong>10–12%</strong></td><td>Set by excess air</td></tr>
+        <tr><td>Furnace flame temperature</td><td class="num"><strong>1000–1150 °C</strong></td><td>Refractory-lined</td></tr>
+        <tr><td>Catalyst window</td><td class="num"><strong>~400 / 630 °C</strong></td><td>Ignition / maximum</td></tr>
+        <tr><td>Circulating acid strength</td><td class="num"><strong>98.5%</strong></td><td>In the absorption towers</td></tr>
+        <tr><td>Overall SO₂ conversion</td><td class="num"><strong>&gt; 99.7%</strong></td><td>Double absorption</td></tr>
+        <tr><td>Heat released</td><td class="num"><strong>~5.4 GJ/t</strong></td><td>Per tonne of acid</td></tr>
+        <tr><td>Steam exported</td><td class="num"><strong>~1.2 t/t</strong></td><td>High pressure</td></tr>
+        <tr><td>Single-train capacity</td><td class="num"><strong>1,000–5,000 t/d</strong></td><td>Typical range</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <div class="sec-head">
+    <span class="sec-tag">Practice</span>
+    <h2><span class="num">11</span><span>Hazards on this site</span></h2>
+  </div>
+  <p>Cover this with the team before the walk, not during it.</p>
+
+  <ul>
+    <li><strong>Concentrated acid.</strong> Causes severe, rapidly progressing burns and
+    dehydrates skin and clothing on contact. Dilution releases enough heat to boil water.</li>
+    <li><strong>SO₂ and SO₃ gas.</strong> Sharp respiratory irritants. SO₂ is detectable by smell
+    well below dangerous levels, so treat any acrid smell as a signal to move upwind and report
+    it — do not wait to see whether it gets worse.</li>
+    <li><strong>Acid mist.</strong> Sub-micron aerosol near towers and vents. Classified as a
+    human carcinogen on inhalation; respiratory protection is required in flagged zones.</li>
+    <li><strong>Molten sulfur and H₂S.</strong> Sulfur is handled as a hot liquid and can burn.
+    Sulfur pits accumulate hydrogen sulfide, which is lethal and deadens the sense of smell — pits
+    are permit-required confined spaces.</li>
+    <li><strong>Hot surfaces and steam.</strong> Furnace, converter and boiler surfaces run hot;
+    high-pressure steam leaks are invisible at the source and will cut. Stay on marked walkways.</li>
+  </ul>
+
+  <div class="warn">
+    <span class="note-label">Before you go in</span>
+    <p>Expect the site to require, at minimum, safety glasses with side shields or goggles, hard
+    hat, acid-resistant gloves, chemical-resistant long sleeves and steel-toed boots. Some areas
+    will require a face shield or an acid suit.</p>
+    <p>During the induction, fix the location of the nearest safety showers and eyewash stations,
+    the muster point, and the evacuation signal. Every student should be able to point to a shower
+    from wherever they are standing. Carry nothing loose, and keep phones and cameras away unless
+    explicitly permitted — many sites prohibit them outright in classified areas.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <div class="sec-head">
+    <span class="sec-tag">Practice</span>
+    <h2><span class="num">12</span><span>Spotting the equipment on the walk</span></h2>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:12rem">What to find</th><th>How you will recognise it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sulfur pit and melter</strong></td><td>Steam-coiled concrete pit near the front gate, with a filtration skid downstream</td></tr>
+        <tr><td><strong>Drying tower</strong></td><td>First packed column in the air path, with an acid circulation pump and cooler alongside</td></tr>
+        <tr><td><strong>Sulfur furnace</strong></td><td>Horizontal refractory-lined vessel with burner guns on the end; radiant heat is obvious nearby</td></tr>
+        <tr><td><strong>Waste-heat boiler</strong></td><td>Immediately after the furnace, steam drum overhead, insulated risers</td></tr>
+        <tr><td><strong>Converter</strong></td><td>Tall vessel, usually the plant's most prominent silhouette, ringed by gas-to-gas exchangers</td></tr>
+        <tr><td><strong>Absorption towers</strong></td><td>Large brick-lined columns near the stack, acid coolers and pump tanks at grade</td></tr>
+        <tr><td><strong>Acid coolers</strong></td><td>Shell-and-tube or plate units with anodic protection rectifiers mounted nearby</td></tr>
+        <tr><td><strong>Stack</strong></td><td>Look at the plume. A clean plant shows essentially nothing; a blue haze means acid mist</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="note-label">An exercise that works</span>
+    <p>Ask each student to sketch the <em>gas</em> path as they walk it, marking where the gas is
+    hot and where it is cold — then trace the <em>acid</em> loop separately. Most site confusion
+    comes from trying to follow both circuits at once.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <div class="sec-head">
+    <span class="sec-tag">Practice</span>
+    <h2><span class="num">13</span><span>Questions worth asking your host</span></h2>
+  </div>
+
+  <h4>Performance</h4>
+  <ul>
+    <li>What overall conversion do you run, and what is your permit limit for stack SO₂?</li>
+    <li>What acid strength do you ship, and do you make oleum?</li>
+    <li>How much steam do you export per tonne of acid, and who buys it?</li>
+    <li>What is your on-stream time, and what limits it?</li>
+  </ul>
+
+  <h4>Operations</h4>
+  <ul>
+    <li>How long does a cold start-up take, and what triggers one most often?</li>
+    <li>How often do you screen catalyst, and how do you decide when to change a bed?</li>
+    <li>What is the biggest constraint on throughput right now?</li>
+    <li>How do you ride through a power dip or a sudden loss of feed gas?</li>
+  </ul>
+
+  <h4>Integrity and safety</h4>
+  <ul>
+    <li>Where are your thickness-monitoring locations, and what has surprised you?</li>
+    <li>How do you manage the sulfur pit as a confined space?</li>
+    <li>What does a turnaround cover, and how often do you take one?</li>
+    <li>What was the most instructive incident or near-miss here?</li>
+  </ul>
+
+  <div class="note">
+    <span class="note-label">Worth knowing</span>
+    <p>That last question is usually the most valuable. Operators enjoy talking about the things
+    that did not go to plan, and that is where the real learning is. Have each student pick two
+    questions in advance so the group does not converge on the same one — and if a host declines
+    to answer something commercially sensitive, move on gracefully.</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section id="s14">
+  <div class="sec-head">
+    <span class="sec-tag">Reference</span>
+    <h2><span class="num">14</span><span>Glossary</span></h2>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:12rem">Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Acid mist</strong></td><td>Sub-micron H₂SO₄ aerosol formed when SO₃ meets water vapour; removed with candle filters</td></tr>
+        <tr><td><strong>Anodic protection</strong></td><td>Impressed current holding a stainless surface in its passive range, used on acid coolers</td></tr>
+        <tr><td><strong>Claus process</strong></td><td>The refinery and gas-plant route that recovers elemental sulfur from H₂S; the main feedstock source</td></tr>
+        <tr><td><strong>Contact process</strong></td><td>The catalytic route to sulfuric acid, so named because SO₂ and O₂ react in contact with a solid catalyst</td></tr>
+        <tr><td><strong>DCDA</strong></td><td>Double contact, double absorption — the two-stage converter and absorber arrangement now standard</td></tr>
+        <tr><td><strong>Ignition temperature</strong></td><td>The temperature below which the catalyst's molten active phase freezes and activity collapses</td></tr>
+        <tr><td><strong>Interpass absorber</strong></td><td>The mid-train tower that removes SO₃ after bed 3 so conversion can restart in bed 4</td></tr>
+        <tr><td><strong>Oleum</strong></td><td>Sulfuric acid with dissolved excess SO₃, also called fuming sulfuric acid; quoted as % free SO₃</td></tr>
+        <tr><td><strong>Passivation</strong></td><td>Formation of a protective iron sulfate film that lets concentrated acid be handled in carbon steel</td></tr>
+        <tr><td><strong>Strong / weak acid</strong></td><td>Shorthand for concentrated (~98%) versus dilute. Weak acid is far more corrosive to steel</td></tr>
+        <tr><td><strong>Tail gas</strong></td><td>The gas leaving the final absorber, containing residual SO₂; sometimes scrubbed before the stack</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+
+<footer class="sitefoot">
+  <div class="sitefoot-inner">
+    <span>Sulfuric acid production</span>
+    <span><a href="index.html">Overview</a> · <a href="steam-condensate.html">Steam & condensate</a></span>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
