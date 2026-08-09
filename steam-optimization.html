@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimizing Industrial Steam Systems — An Interactive Report</title>
+<meta name="description" content="Where industrial steam systems waste energy, which improvements pay back, and how to build the business case: an interactive guide to steam system optimization.">
+<meta property="og:title" content="Optimizing Industrial Steam Systems">
+<meta property="og:description" content="System fundamentals, common inefficiencies, and strategic solutions for reducing steam system costs.">
+<meta property="og:type" content="article">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-theme="steam">
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress"></div>
+
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a class="brand" href="index.html">Plant Visit Primers<span class="dot">.</span></a>
+    <div class="navlinks">
+      <a href="index.html">Overview</a>
+      <a href="sulfuric-acid.html">Sulfuric acid</a>
+      <a href="steam-condensate.html">Steam &amp; condensate</a>
+      <a href="steam-optimization.html" aria-current="page">Optimization</a>
+    </div>
+  </div>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <p class="eyebrow">Interactive report · Part three</p>
+      <h1>Optimizing<br>Steam Systems
+        <span class="thin">Where the energy goes, and what to do about it</span>
+      </h1>
+      <p class="dek">The primers explain how a steam system works. This one asks what it costs
+      when it works badly — and which fixes actually pay.</p>
+      <ul class="masthead-meta">
+        <li>7 sections</li>
+        <li>Interactive</li>
+        <li>Companion to the steam primer</li>
+      </ul>
+    </div>
+    <div class="curve-wrap">
+      <svg class="curve" viewBox="0 0 320 180" role="img" aria-label="Four bars showing the share of energy loss attributed to failed steam traps, distribution losses, boiler inefficiencies and poor recovery.">
+        <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#847E74">
+          <text x="0" y="26">Failed traps</text>
+          <text x="0" y="66">Distribution</text>
+          <text x="0" y="106">Boiler</text>
+          <text x="0" y="146">Recovery</text>
+        </g>
+        <g>
+          <rect x="90" y="14" width="230" height="16" fill="#332E28"/>
+          <rect x="90" y="54" width="230" height="16" fill="#332E28"/>
+          <rect x="90" y="94" width="230" height="16" fill="#332E28"/>
+          <rect x="90" y="134" width="230" height="16" fill="#332E28"/>
+          <rect x="90" y="14" width="230" height="16" fill="#2F726D"/>
+          <rect x="90" y="54" width="197" height="16" fill="#2F726D"/>
+          <rect x="90" y="94" width="164" height="16" fill="#2F726D"/>
+          <rect x="90" y="134" width="66" height="16" fill="#2F726D"/>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="8" fill="#CAC5BC">
+          <text x="98" y="26">35%</text>
+          <text x="98" y="66">30%</text>
+          <text x="98" y="106">25%</text>
+          <text x="98" y="146">10%</text>
+        </g>
+      </svg>
+      <p class="curve-cap">Illustrative share of energy loss</p>
+    </div>
+  </div>
+  <div class="masthead-rule"></div>
+  <p class="masthead-foot">Most of it leaves through things nobody is looking at</p>
+</header>
+
+<div class="shell">
+
+<details class="toc" id="toc" open>
+  <summary>Contents</summary>
+  <ol>
+    <li><a href="#s1">The steam system cycle</a></li>
+    <li><a href="#s2">Key properties of steam</a></li>
+    <li><a href="#s3">Anatomy of a system</a></li>
+    <li><a href="#s4">Where energy is wasted</a></li>
+    <li><a href="#s5">Efficiency solutions</a></li>
+    <li><a href="#s6">The business case</a></li>
+    <li><a href="#s7">About these numbers</a></li>
+  </ol>
+</details>
+
+<main id="main">
+
+<div class="note">
+  <span class="note-label">Where this sits</span>
+  <p>This report assumes the fundamentals. If a term here is unfamiliar — stall, flash steam,
+  dryness fraction, blowdown — the <a href="steam-condensate.html">steam and condensate
+  primer</a> explains it properly, and the <a href="sulfuric-acid.html">sulfuric acid
+  primer</a> covers the plant that generates the steam in the first place.</p>
+</div>
+
+<!-- 1 -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-tag">Fundamentals</span>
+    <h2><span class="num">01</span><span>The steam system cycle</span></h2>
+  </div>
+  <p>Four stages, and the water should come back round to the start. Select a stage to see what
+  happens in it and what determines whether it runs efficiently.</p>
+
+  <div class="instrument">
+    <div class="inst-head">
+      <span class="inst-title">The cycle · select a stage</span>
+      <span class="inst-hint">generation → recovery</span>
+    </div>
+    <div class="keys" id="keys-cycle" role="group" aria-label="Cycle stage selector"></div>
+    <p class="verdict" id="verdict-cycle"></p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-tag">Fundamentals</span>
+    <h2><span class="num">02</span><span>Key properties of steam</span></h2>
+  </div>
+  <p>Five properties that determine how a steam system behaves and where it can be improved.</p>
+
+  <div class="disclose">
+    <details>
+      <summary>Saturated steam</summary>
+      <div class="disc-body"><p>Steam at its boiling point temperature for a given pressure. The
+      most common form used for industrial heating, because it releases a large amount of latent
+      heat at a constant temperature on condensing. Its temperature is directly dependent on its
+      pressure.</p></div>
+    </details>
+    <details>
+      <summary>Superheated steam</summary>
+      <div class="disc-body"><p>Steam heated above its saturation point. Used principally for
+      driving turbines, where the absence of moisture is critical to prevent erosion of the
+      blading, and in certain high-temperature processes.</p></div>
+    </details>
+    <details>
+      <summary>Steam quality (dryness)</summary>
+      <div class="disc-body"><p>The proportion of dry steam in a mixture of steam and entrained
+      water droplets. A quality of 100% is perfectly dry. Low quality — wet steam — reduces heat
+      transfer efficiency significantly, because water droplets carry much less usable energy,
+      and it can damage equipment.</p></div>
+    </details>
+    <details>
+      <summary>Enthalpy</summary>
+      <div class="disc-body">
+        <p>The total heat content of steam, in two components:</p>
+        <ul>
+          <li><strong>Sensible heat</strong> — the energy required to raise water to its boiling
+          point.</li>
+          <li><strong>Latent heat of vaporisation</strong> — the energy required to convert water
+          at its boiling point into steam at the same temperature. This is the component
+          transferred in most heating processes.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>Pressure–temperature relationship</summary>
+      <div class="disc-body"><p>For saturated steam there is a fixed relationship between pressure
+      and temperature. This is an operational advantage — precise temperature control by
+      regulating pressure alone. But operating at higher pressure than the process needs wastes
+      energy.</p></div>
+    </details>
+  </div>
+
+  <div class="note">
+    <span class="note-label">Worth checking</span>
+    <p>The claim that latent heat accounts for &ldquo;over 90% of steam's total energy&rdquo; is
+    widely repeated but only true at low pressure. At 1&nbsp;bar&nbsp;a it is 84%; at 10&nbsp;bar
+    it is 73%; at 40&nbsp;bar only 61%. The
+    <a href="steam-condensate.html#s2">interactive steam table</a> in the primer shows the split
+    at any pressure — and that falling latent fraction is the whole argument for condensate
+    recovery.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-tag">Fundamentals</span>
+    <h2><span class="num">03</span><span>Anatomy of a system</span></h2>
+  </div>
+  <p>The components that most determine whether a system is efficient.</p>
+
+  <div class="disclose">
+    <details>
+      <summary>Boiler</summary>
+      <div class="disc-body"><p><strong>Function:</strong> converts water to steam by transferring
+      heat from fuel. <strong>Efficiency impact:</strong> central to everything. Combustion
+      efficiency, heat transfer surface cleanliness, blowdown rate and operating pressure all
+      feed straight into fuel consumption.</p></div>
+    </details>
+    <details>
+      <summary>Deaerator</summary>
+      <div class="disc-body"><p><strong>Function:</strong> removes dissolved O₂ and CO₂ from
+      feedwater and preheats it. <strong>Efficiency impact:</strong> prevents the corrosion that
+      degrades heat transfer surfaces and destroys equipment. Efficient deaeration protects
+      system integrity.</p></div>
+    </details>
+    <details>
+      <summary>Steam trap</summary>
+      <div class="disc-body"><p><strong>Function:</strong> removes condensate and air while
+      holding back live steam. <strong>Efficiency impact:</strong> critical. Failed-open traps
+      are a direct and invisible energy loss; failed-closed traps reduce heating capacity and
+      cause water hammer.</p></div>
+    </details>
+    <details>
+      <summary>Insulation</summary>
+      <div class="disc-body"><p><strong>Function:</strong> minimises heat loss from hot surfaces.
+      <strong>Efficiency impact:</strong> directly reduces fuel consumption. Damaged or missing
+      insulation — especially on valves and flanges — is among the most common sources of
+      avoidable loss.</p></div>
+    </details>
+    <details>
+      <summary>Economizer</summary>
+      <div class="disc-body"><p><strong>Function:</strong> recovers waste heat from boiler flue
+      gases to preheat feedwater. <strong>Efficiency impact:</strong> raises boiler efficiency by
+      reducing the fuel needed to turn feedwater into steam. An effective capital
+      improvement.</p></div>
+    </details>
+  </div>
+
+  <h3>All components at a glance</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:11rem">Component</th><th>Primary function</th><th>Key efficiency impact</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Boiler</strong></td><td>Converts water to steam by transferring heat from fuel</td><td>Combustion efficiency, surface cleanliness, blowdown rate, operating pressure</td></tr>
+        <tr><td><strong>Deaerator</strong></td><td>Removes dissolved gases from feedwater; preheats it</td><td>Prevents corrosion, maintaining heat transfer and system integrity</td></tr>
+        <tr><td><strong>Insulation</strong></td><td>Minimises heat loss from hot surfaces</td><td>Reduces fuel use. Damaged or missing lagging is a major source of waste</td></tr>
+        <tr><td><strong>Steam trap</strong></td><td>Removes condensate and air while holding back live steam</td><td>Failed-open traps lose steam continuously; failed-closed traps lose capacity</td></tr>
+        <tr><td><strong>Condensate return line</strong></td><td>Returns hot condensate to the feedwater system</td><td>Saves sensible heat and treated water. Leaks and bare lines erode the saving</td></tr>
+        <tr><td><strong>Flash vessel</strong></td><td>Separates flash steam from high-pressure condensate</td><td>Allows low-pressure flash steam to be recovered instead of vented</td></tr>
+        <tr><td><strong>Economizer</strong></td><td>Recovers flue gas heat to preheat feedwater</td><td>Raises boiler efficiency directly</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-tag">Diagnosis</span>
+    <h2><span class="num">04</span><span>Where energy is wasted</span></h2>
+  </div>
+  <p class="lead">Four categories account for most avoidable loss in a typical system. The split
+  below is illustrative rather than measured — see <a href="#s7">§7</a>.</p>
+
+  <div class="donutwrap">
+    <svg class="donut" viewBox="0 0 200 200" role="img" aria-label="Doughnut chart: failed steam traps 35 percent, distribution losses 30 percent, boiler inefficiencies 25 percent, poor recovery 10 percent.">
+      <g transform="rotate(-90 100 100)" fill="none" stroke-width="30">
+        <circle cx="100" cy="100" r="70" stroke="#2F726D" stroke-dasharray="153.9 285.9"/>
+        <circle cx="100" cy="100" r="70" stroke="#B85C2E" stroke-dasharray="131.9 307.9" stroke-dashoffset="-153.9"/>
+        <circle cx="100" cy="100" r="70" stroke="#6E9A96" stroke-dasharray="110.0 329.8" stroke-dashoffset="-285.8"/>
+        <circle cx="100" cy="100" r="70" stroke="#B2A99B" stroke-dasharray="44.0 395.8" stroke-dashoffset="-395.8"/>
+      </g>
+      <text x="100" y="96" text-anchor="middle" font-family="Archivo, sans-serif" font-size="26" font-weight="700" fill="#1C1B19">100%</text>
+      <text x="100" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#57544E">of loss</text>
+    </svg>
+    <ul class="donut-legend">
+      <li><span class="sw" style="background:#2F726D"></span><span>Failed steam traps</span><span class="pc">35%</span></li>
+      <li><span class="sw" style="background:#B85C2E"></span><span>Distribution losses</span><span class="pc">30%</span></li>
+      <li><span class="sw" style="background:#6E9A96"></span><span>Boiler inefficiencies</span><span class="pc">25%</span></li>
+      <li><span class="sw" style="background:#B2A99B"></span><span>Poor condensate recovery</span><span class="pc">10%</span></li>
+    </ul>
+  </div>
+
+  <h3>Losses and how to mitigate them</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:11rem">Source of loss</th><th>Typical impact</th><th>Key mitigation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Boiler stack losses</strong></td><td>10–30% of fuel energy</td><td>Optimise air–fuel ratio (O₂ trim); install economizer or air preheater; keep heat transfer surfaces clean</td></tr>
+        <tr><td><strong>Uninsulated surfaces</strong></td><td>Can exceed 20% of steam energy</td><td>Comprehensive insulation programme; removable jackets on serviceable components</td></tr>
+        <tr><td><strong>Steam leaks</strong></td><td>3–5% or more</td><td>Regular ultrasonic leak detection and repair</td></tr>
+        <tr><td><strong>Failed-open steam traps</strong></td><td>Up to 20% of steam</td><td>Trap management programme — regular testing, repair and monitoring</td></tr>
+        <tr><td><strong>Vented flash steam</strong></td><td>Significant</td><td>Install a flash recovery vessel to produce low-pressure steam for reuse</td></tr>
+        <tr><td><strong>Low condensate return</strong></td><td>Sensible heat and water</td><td>Maximise return; repair condensate line leaks; insulate return lines</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">
+    <span class="note-label">Read these as upper bounds</span>
+    <p>Several of these figures describe what a badly neglected system can lose, not what a
+    typical one does. &ldquo;Up to 20% of steam&rdquo; through failed traps is a worst-case
+    number for an unmanaged population, not an expected value. Quoting the upper bound as a
+    forecast is the fastest way to lose credibility with a plant manager who knows their own
+    numbers.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-tag">Action</span>
+    <h2><span class="num">05</span><span>Efficiency solutions</span></h2>
+  </div>
+  <p>Twelve measures, grouped by where they act. Filter by area, or read the summary table
+  below.</p>
+
+  <div class="filterbar" id="sol-filter" role="group" aria-label="Filter solutions by area"></div>
+  <div class="solgrid" id="solutions-grid"></div>
+
+  <h3>Summary of measures</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Area</th><th>Measure</th><th>Description</th><th>Typical impact</th></tr></thead>
+      <tbody>
+        <tr><td>Boiler</td><td><strong>O₂ trim / tune-ups</strong></td><td>Optimises air–fuel ratio for combustion</td><td>2–5% fuel saving</td></tr>
+        <tr><td>Boiler</td><td><strong>Blowdown heat recovery</strong></td><td>Recovers heat from blowdown to preheat makeup water</td><td>High ROI if blowdown &gt;5%</td></tr>
+        <tr><td>Distribution</td><td><strong>Insulation programme</strong></td><td>Reduces heat loss from all hot surfaces</td><td>Very high ROI</td></tr>
+        <tr><td>Distribution</td><td><strong>Leak detection &amp; repair</strong></td><td>Eliminates direct loss of steam</td><td>3–5% gain</td></tr>
+        <tr><td>Traps</td><td><strong>Trap management programme</strong></td><td>Regular testing and repair minimises live steam loss</td><td>10–15% gain</td></tr>
+        <tr><td>Traps</td><td><strong>IoT monitoring</strong></td><td>Identifies failed traps immediately, cutting loss duration</td><td>Very high / continuous</td></tr>
+        <tr><td>Recovery</td><td><strong>Maximise condensate return</strong></td><td>Saves sensible heat, reducing boiler fuel demand</td><td>High ROI</td></tr>
+        <tr><td>Recovery</td><td><strong>Flash steam recovery</strong></td><td>Recovers energy from high-pressure condensate</td><td>Substantial ROI</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="key">
+    <span class="note-label">Where to start</span>
+    <p>Insulation and trap surveys come first in almost every case — they need no capital
+    approval, no downtime, and they reveal how bad the problem actually is. Economizers, flash
+    recovery and heat recovery networks are capital projects, and the survey data is what
+    justifies them.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-tag">Justification</span>
+    <h2><span class="num">06</span><span>The business case</span></h2>
+  </div>
+  <p>A well-executed optimisation programme typically targets a reduction of the order of 20% in
+  steam-related energy cost, with emissions following proportionally.</p>
+
+  <div class="bars">
+    <div class="bar-row"><span class="bar-lab">Energy cost — baseline</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#B2A99B"></span></span><span class="bar-val">100</span></div>
+    <div class="bar-row"><span class="bar-lab">Energy cost — optimised</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="bar-val">80</span></div>
+    <div class="bar-row"><span class="bar-lab">CO₂ — baseline</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#B2A99B"></span></span><span class="bar-val">100</span></div>
+    <div class="bar-row"><span class="bar-lab">CO₂ — optimised</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="bar-val">80</span></div>
+    <p class="figcap">Indexed to a baseline of 100. Illustrative target, not a measured result —
+    see <a href="#s7">§7</a>.</p>
+  </div>
+
+  <div class="disclose">
+    <details open>
+      <summary>Economic benefits</summary>
+      <div class="disc-body"><p>Lower fuel bills are the headline, but the durable gains are
+      reduced water and chemical treatment costs, less unplanned maintenance, and longer
+      equipment life. Many measures need no capital at all.</p></div>
+    </details>
+    <details open>
+      <summary>Environmental benefits</summary>
+      <div class="disc-body"><p>Steam energy saved is fuel not burned, so emissions fall in
+      direct proportion. Reduced blowdown and better condensate return also cut water abstraction
+      and thermal effluent.</p></div>
+    </details>
+    <details open>
+      <summary>Productivity &amp; safety</summary>
+      <div class="disc-body"><p>A well-drained system holds temperature better and controls more
+      stably, which shows up as product quality. It also has fewer water hammer events, fewer
+      leaks and fewer burn hazards — the same maintenance that saves energy removes the things
+      that hurt people.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-tag">Reference</span>
+    <h2><span class="num">07</span><span>About these numbers</span></h2>
+  </div>
+
+  <div class="warn">
+    <span class="note-label">Read this before quoting anything here</span>
+    <p>The percentages on this page are <strong>illustrative planning figures</strong>, of the
+    kind used to frame an opportunity before anyone has measured anything. They are not survey
+    results, and none of them carries a source. Treated as a prompt for &ldquo;what does <em>our</em>
+    system do?&rdquo; they are useful. Presented to a plant manager as a forecast, they will not
+    survive contact with their metering data.</p>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:14rem">Figure</th><th class="num">Where</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>35 / 30 / 25 / 10 loss split</td><td class="num">§4</td><td>Illustrative. Real splits vary enormously with system age, pressure and how long since the last trap survey. Use it to structure an audit, not to predict one.</td></tr>
+        <tr><td>&ldquo;Up to 20% of steam&rdquo; via failed traps</td><td class="num">§4</td><td>An upper bound for a neglected population. The <a href="steam-condensate.html#s7">steam primer</a> gives failure <em>rates</em> of 15–30% unmanaged — a different quantity, easy to conflate.</td></tr>
+        <tr><td>10–30% boiler stack losses</td><td class="num">§4</td><td>A wide but genuine range; depends on fuel, excess air and whether an economizer is fitted. Needs the site's own combustion analysis.</td></tr>
+        <tr><td>2–5% fuel saving from tune-ups</td><td class="num">§5</td><td>Commonly quoted in efficiency programme literature. Verify against the DOE sourcebook and state the assumed starting condition.</td></tr>
+        <tr><td>10–15% gain from trap management</td><td class="num">§5</td><td>Highly dependent on the starting failure rate. A well-managed system has little to gain here.</td></tr>
+        <tr><td>20% reduction in the business case</td><td class="num">§6</td><td>A target, not a result. Indexed to 100 precisely so it is not mistaken for measured data.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>For the sources that would substantiate this class of figure — chiefly the US DOE steam
+  system sourcebook and its fact sheets — see
+  <a href="steam-condensate.html#s14">§14 of the steam primer</a>, which lists them along with
+  the same caution about unverified editions.</p>
+
+  <div class="note">
+    <span class="note-label">A better way to use this page</span>
+    <p>Walk the plant with §3 and §4 as a checklist and record what you actually find: how many
+    traps, how many failed, how much bare pipe, what the makeup water meter says. Then come back
+    and replace every number on this page with a real one. That document is worth something; this
+    one is scaffolding.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="sitefoot">
+  <div class="sitefoot-inner">
+    <span>Optimizing steam systems</span>
+    <span><a href="index.html">Overview</a> · <a href="steam-condensate.html">Steam &amp; condensate</a></span>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

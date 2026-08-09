@@ -361,6 +361,82 @@ tbody tr:hover{background:var(--card)}
   border-top:1px solid var(--rule);max-width:62ch;font-size:.93rem;color:var(--slate)}
 
 /* ==========================================================================
+   Disclosure card grid (properties, components, benefits)
+   ========================================================================== */
+.disclose{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:.8rem;margin:1.6rem 0}
+.disclose details{background:var(--card);border:1px solid var(--rule);border-radius:2px}
+.disclose summary{
+  cursor:pointer;list-style:none;padding:.85rem 1rem;
+  font-family:var(--display);font-weight:600;font-size:.98rem;
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.disclose summary::-webkit-details-marker{display:none}
+.disclose summary::after{content:"+";font-family:var(--mono);color:var(--a1);font-weight:600}
+.disclose details[open] summary::after{content:"–"}
+.disclose details[open] summary{border-bottom:1px solid var(--rule)}
+.disclose summary:focus-visible{outline:2px solid var(--a1);outline-offset:-2px}
+.disc-body{padding:.9rem 1rem 1.1rem;font-size:.9rem;line-height:1.6}
+.disc-body>:last-child{margin-bottom:0}
+.disc-body ul{padding-left:1.05rem;margin-bottom:0}
+
+/* ==========================================================================
+   Donut chart
+   ========================================================================== */
+.donutwrap{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);
+  gap:1.6rem;align-items:center;margin:1.6rem 0}
+.donut{width:100%;height:auto;display:block}
+.donut-legend{list-style:none;margin:0;padding:0}
+.donut-legend li{display:grid;grid-template-columns:.8rem 1fr auto;gap:.7rem;
+  align-items:baseline;padding:.5rem 0;border-bottom:1px solid var(--rule-soft);
+  font-size:.9rem;margin:0}
+.donut-legend li:last-child{border-bottom:none}
+.donut-legend .sw{width:.7rem;height:.7rem;border-radius:2px;display:block}
+.donut-legend .pc{font-family:var(--mono);font-size:.82rem;font-variant-numeric:tabular-nums}
+
+/* ==========================================================================
+   Solutions explorer
+   ========================================================================== */
+.solgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:.9rem;margin:1.4rem 0 1.6rem}
+.sol{background:var(--card);border:1px solid var(--rule);border-radius:2px;
+  padding:1.1rem 1.2rem;display:flex;flex-direction:column}
+.sol-cat{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--a1);margin:0 0 .45rem}
+.sol h4{font-family:var(--display);font-size:1rem;font-weight:600;letter-spacing:-.01em;
+  text-transform:none;color:var(--ink);margin:0 0 .5rem}
+.sol p{font-size:.88rem;color:var(--slate);margin:0 0 .9rem}
+.sol-impact{margin:auto 0 0;font-family:var(--mono);font-size:.72rem;font-weight:600;
+  letter-spacing:.04em;color:var(--ink);padding-top:.6rem;border-top:1px solid var(--rule)}
+.sol-impact span{color:var(--slate);font-weight:400}
+.filterbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.4rem 0 0}
+.filterbar button{font-family:var(--mono);font-size:.74rem;font-weight:500;
+  background:transparent;color:var(--slate);border:1px solid var(--rule);
+  border-radius:2px;padding:.4rem .75rem;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s}
+.filterbar button:hover{color:var(--ink);border-color:var(--slate)}
+.filterbar button[aria-pressed="true"]{background:var(--a1);border-color:var(--a1);
+  color:var(--a1-ink)}
+.filterbar button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+
+/* ==========================================================================
+   References
+   ========================================================================== */
+.refnote{font-size:.93rem}
+.reflist{list-style:none;margin:0 0 1.6rem;padding:0}
+.reflist li{padding:.75rem 0;border-bottom:1px solid var(--rule-soft);font-size:.93rem;
+  line-height:1.55;margin:0}
+.reflist li:last-child{border-bottom:none}
+.ref-t{font-weight:600}
+.ref-p{color:var(--slate)}
+.ref-u{display:block;color:var(--slate);font-size:.86rem;margin-top:.2rem}
+.ref-u b{color:var(--ink);font-weight:600}
+.flag{display:inline-block;font-family:var(--mono);font-size:.6rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;vertical-align:.12em;
+  padding:.12rem .4rem;margin-left:.4rem;border-radius:2px;
+  background:var(--a1);color:var(--a1-ink)}
+.flag.soft{background:transparent;color:var(--slate);border:1px solid var(--rule)}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 .sitefoot{border-top:1px solid var(--rule);background:var(--card)}
@@ -414,6 +490,14 @@ tbody tr:hover{background:var(--card)}
   h1{font-size:26pt}h2{font-size:15pt}
   section + section{margin-top:1.6rem}
   h2,h3,h4{page-break-after:avoid}
+  .sec-head{page-break-inside:avoid;page-break-after:avoid}
+  .reflist li{page-break-inside:avoid}
+  .disclose details{page-break-inside:avoid}
+  .disclose details > .disc-body{display:block!important}
+  .disclose summary::after{display:none}
+  .sol,.donutwrap{page-break-inside:avoid}
+  .filterbar{display:none!important}
+  .solgrid{grid-template-columns:1fr 1fr}
   .note,.warn,.key,.tablewrap,.figure,.instrument,.compare,.bars,.formula,.doc-card{
     page-break-inside:avoid}
   .instrument{background:#fff;color:#000;border:1px solid #000}

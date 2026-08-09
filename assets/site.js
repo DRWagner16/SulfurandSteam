@@ -284,4 +284,102 @@
     });
     drawConverter(0);
   }
+
+  /* ------------------------------------------------------------------ *
+   * 6. Optimization report — cycle stage explorer
+   * ------------------------------------------------------------------ */
+  var cycleKeys = document.getElementById("keys-cycle");
+  if (cycleKeys) {
+    var CYCLE = [
+      { name: "1. Generation",
+        note: "Treated water is heated in a boiler to produce high-pressure steam. This stage includes the ancillaries that decide whether the rest of the system survives: feedwater treatment to remove scale-forming hardness, and a deaerator to strip corrosive oxygen and carbon dioxide." },
+      { name: "2. Distribution",
+        note: "Steam is transported through insulated pipework to the points of use, via headers, valves and fittings that control flow and pressure. The job here is to deliver steam of the right quality with minimal loss — which means insulation, correct sizing, and draining condensate as fast as it forms." },
+      { name: "3. Utilization",
+        note: "At the point of use, steam gives up its latent heat: indirectly through a heat exchanger surface, mechanically through a turbine, or by direct injection. Matching steam pressure to what the process actually needs is where most avoidable waste is designed in." },
+      { name: "4. Recovery",
+        note: "Having released its latent heat, the steam has become hot condensate. Traps remove it, and a return system carries it back to the boiler — conserving its remaining heat, its treated water, and the chemicals dissolved in it. This is the stage most often neglected." }
+    ];
+    var cycleVerdict = document.getElementById("verdict-cycle");
+
+    var showCycle = function (i) {
+      cycleVerdict.innerHTML = "<b>" + CYCLE[i].name + ".</b> " + CYCLE[i].note;
+      Array.prototype.forEach.call(cycleKeys.children, function (b, j) {
+        b.setAttribute("aria-pressed", j === i ? "true" : "false");
+      });
+    };
+
+    CYCLE.forEach(function (s, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s.name;
+      b.addEventListener("click", function () { showCycle(i); });
+      cycleKeys.appendChild(b);
+    });
+    showCycle(0);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 7. Optimization report — solutions explorer
+   * ------------------------------------------------------------------ */
+  var solGrid = document.getElementById("solutions-grid");
+  if (solGrid) {
+    var SOLUTIONS = [
+      { cat: "Boiler", title: "Boiler tune-ups", impact: "2–5% fuel saving",
+        desc: "Systematically adjust the air–fuel ratio to optimise combustion. Among the most cost-effective measures available." },
+      { cat: "Boiler", title: "Install economizer", impact: "High",
+        desc: "Recover waste heat from flue gases to preheat boiler feedwater. Roughly 1% efficiency gain per 20&nbsp;°C drop in stack temperature." },
+      { cat: "Boiler", title: "Manage blowdown", impact: "High if blowdown >5%",
+        desc: "Automatic conductivity control plus heat recovery minimises the energy and water lost through necessary blowdown." },
+      { cat: "Distribution", title: "Comprehensive insulation", impact: "Very high",
+        desc: "Insulate bare pipe, valves and fittings. Removable jackets keep serviceable components covered after maintenance." },
+      { cat: "Distribution", title: "Proactive leak repair", impact: "3–5% gain",
+        desc: "Regular ultrasonic detection and repair. Individually trivial leaks are a serious drain in aggregate." },
+      { cat: "Distribution", title: "Optimise steam pressure", impact: "Medium",
+        desc: "Run at the lowest pressure the process allows, and consider a back-pressure turbine in place of a PRV to recover the letdown as work." },
+      { cat: "Traps", title: "Advanced trap management", impact: "10–15% gain",
+        desc: "Regular surveying, testing and prompt repair. The single highest-return maintenance programme in most steam plants." },
+      { cat: "Traps", title: "IoT trap monitoring", impact: "Very high",
+        desc: "Wireless sensors give continuous monitoring and immediate failure alerts, cutting the duration of a failed-open trap from months to days." },
+      { cat: "Recovery", title: "Maximise condensate return", impact: "High",
+        desc: "Return all clean hot condensate to the boiler. Saves energy, treated water and chemicals simultaneously." },
+      { cat: "Recovery", title: "Flash steam recovery", impact: "High",
+        desc: "A flash vessel captures low-pressure steam that would otherwise vent, and feeds it to a low-pressure header or the deaerator." },
+      { cat: "End-use", title: "Heat recovery networks", impact: "High",
+        desc: "Pinch analysis and added exchangers recover waste heat from hot process streams to preheat cold ones, cutting steam demand at source." },
+      { cat: "End-use", title: "Utilise low-grade steam", impact: "Medium",
+        desc: "Route low-pressure or flash steam to absorption chillers or other low-temperature duties rather than discarding it." }
+    ];
+
+    var cats = ["All"];
+    SOLUTIONS.forEach(function (s) { if (cats.indexOf(s.cat) === -1) cats.push(s.cat); });
+    var filterBar = document.getElementById("sol-filter");
+
+    var renderSolutions = function (cat) {
+      solGrid.textContent = "";
+      SOLUTIONS.filter(function (s) { return cat === "All" || s.cat === cat; })
+        .forEach(function (s) {
+          var d = document.createElement("div");
+          d.className = "sol";
+          d.innerHTML =
+            '<p class="sol-cat">' + s.cat + "</p>" +
+            "<h4>" + s.title + "</h4>" +
+            "<p>" + s.desc + "</p>" +
+            '<p class="sol-impact"><span>Impact —</span> ' + s.impact + "</p>";
+          solGrid.appendChild(d);
+        });
+      Array.prototype.forEach.call(filterBar.children, function (b) {
+        b.setAttribute("aria-pressed", b.textContent === cat ? "true" : "false");
+      });
+    };
+
+    cats.forEach(function (cat) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = cat;
+      b.addEventListener("click", function () { renderSolutions(cat); });
+      filterBar.appendChild(b);
+    });
+    renderSolutions("All");
+  }
 })();
